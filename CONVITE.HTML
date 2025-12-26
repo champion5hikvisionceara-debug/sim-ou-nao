@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite 😏</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #sim {
+        background: #4CAF50;
+        color: white;
+    }
+
+    #nao {
+        background: #f44336;
+        color: white;
+        position: absolute;
+    }
+
+    .confete {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        animation: cair linear forwards;
+    }
+
+    @keyframes cair {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Vai sair comigo sábado, moça bonita? 💖</h1>
+    <button id="sim">SIM</button>
+    <button id="nao">NÃO</button>
+</div>
+
+<script>
+    const nao = document.getElementById("nao");
+    const sim = document.getElementById("sim");
+
+    // posição inicial
+    nao.style.left = "50%";
+    nao.style.top = "65%";
+
+    function fugir() {
+        const x = Math.random() * (window.innerWidth - nao.offsetWidth);
+        const y = Math.random() * (window.innerHeight - nao.offsetHeight);
+        nao.style.left = x + "px";
+        nao.style.top = y + "px";
+    }
+
+    // foge enquanto tenta clicar / encostar
+    nao.addEventListener("mouseenter", fugir);
+    nao.addEventListener("mousedown", fugir);
+    nao.addEventListener("touchstart", fugir);
+
+    // CONFETE NO SIM
+    sim.addEventListener("click", () => {
+        for (let i = 0; i < 200; i++) {
+            const c = document.createElement("div");
+            c.className = "confete";
+            c.style.left = Math.random() * window.innerWidth + "px";
+            c.style.top = "-10px";
+            c.style.backgroundColor =
+                `hsl(${Math.random() * 360},100%,50%)`;
+            c.style.animationDuration =
+                (Math.random() * 2 + 1) + "s";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+
+        setTimeout(() => {
+            document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                background:#4CAF50;
+                color:white;
+                font-size:30px;
+                font-family:Arial;
+                text-align:center;">
+                😍 AEEEE! Sábado tá marcado! 🎉
+            </div>`;
+        }, 800);
+    });
+</script>
+
+</body>
+</html>
